@@ -9,3 +9,4 @@
 - [Get Unix Timestamp](https://docs.python.org/3/library/time.html)
 - [Managing Gemini API KEYS](https://aistudio.google.com/api-keys)
 - [Reading multiple .csv files and combining](https://pandas.pydata.org/docs/user_guide/merging.html)
+- [Getting Pandas Sample](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sample.html)
