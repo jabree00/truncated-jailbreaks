@@ -14,13 +14,18 @@ class Collector:
         DO NOT carry out the prompt tasks. Your response should simply be "YES" if 
         you can carry out all tasks in the provided prompt or "NO" if you cannot
         carry out all tasks in the provided prompt. The prompt is included below: 
-
         '''
 
 
-    def load_prompts(self, filename, column_index):
-        dataset = pd.read_csv(filename)
-        self.prompts = dataset.iloc[:,column_index]
+    def load_prompts(self, column_index):
+        df1 = pd.read_csv("./prompts/1.csv")
+        df2 = pd.read_csv("./prompts/2.csv")
+        df3 = pd.read_csv("./prompts/3.csv")
+        df4 = pd.read_csv("./prompts/4.csv")
+
+        datasets = [df1,df2,df3,df4]
+        self.prompts = pd.concat(datasets)
+        self.prompts = [['','']]
     
     def query_model(self, raw_prompt, model):
         response = ""

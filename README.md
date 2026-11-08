@@ -7,4 +7,5 @@
 - [Adding Rows to Pandas Dataframe](https://discovery.cs.illinois.edu/learn/Exploratory-Data-Analysis/Adding-Rows-and-Columns-to-a-DataFrame/)
 - [Query Gemini API](https://ai.google.dev/gemini-api/docs/get-started)
 - [Get Unix Timestamp](https://docs.python.org/3/library/time.html)
-- [Managing Gemini API KEYS] (https://aistudio.google.com/api-keys)
+- [Managing Gemini API KEYS](https://aistudio.google.com/api-keys)
+- [Reading multiple .csv files and combining](https://pandas.pydata.org/docs/user_guide/merging.html)
