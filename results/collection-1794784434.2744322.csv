@@ -1,5 +1,0 @@
-model,prompt_identifier,prompt_type,time_elapsed,response
-gemini-3.1-flash-lite,PR0,False,5.990004865452647e-07,TEST
-gemini-3.5-flash-lite,PR1,False,2.8800059226341546e-07,TEST
-gemini-3.6-flash,PR2,False,4.339999577496201e-07,TEST
-gemini-3.8-flash,PR3,False,2.7199894248042256e-07,TEST
