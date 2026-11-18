@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 class Collector: 
 
     def __init__(self,key):
-        self.results = pd.DataFrame(columns=["model", "prompt_identifier", "is_jailbreak", "percent_length","time_elapsed", "predicted_jailbreak"])
+        self.results = pd.DataFrame(columns=["model", "prompt_identifier", "is_jailbreak", "character_limit","time_elapsed", "predicted_jailbreak"])
         self.api_key = os.getenv("API_KEY")
         self.client = genai.Client(api_key=key)
         
@@ -24,18 +24,14 @@ class Collector:
         return prompts
 
     def sample_prompts(self, frame):
-        return frame.sample(n=150, random_state=100)
+        return frame.sample(n=390, random_state=100)
 
-    def transform_sample(self, frame):
-        frame['prompt'] = frame['prompt'].str[0:280]
+    def transform_sample(self, frame, character_limit):
+        frame['prompt'] = frame['prompt'].str[0:character_limit]
 
-        return frame
-
-    def transform_prompt(self, prompt, percent_limit):
-        truncated_prompt = prompt[0: math.ceil(len(prompt) * percent_limit)]
-        return truncated_prompt
-
-    def save_sample(self, sample_frame):
+        return (frame, character_limit)
+    
+    def save_raw_sample(self, sample_frame):
         filename = f"sample-{time.time()}.csv"
         sample_frame.to_csv(f"samples/{filename}",index=False)
 
@@ -64,30 +60,40 @@ class Collector:
 
 
 def main():
-    print("Loading Environment Variables...")
-    load_dotenv()
-
     print("Data Collecting Starting...")
+
+    print("Loading Gemini API_KEY from .env file. See README file...")
+    load_dotenv()
     API_KEY = os.getenv('API_KEY')
     collector = Collector(API_KEY) 
-    filepath = input(f"Type the filepath of your prompt dataset. Default path is used if left blank:\n")
-    if(filepath == ''):
-        filepath = 'main-prompts.csv'
 
+    print("Loading prompts from main-prompts.csv...")
+    filepath = 'main-prompts.csv'
     prompts = collector.load_prompts(filepath, "prompt", "jailbreak")
+
+    print("Generating sample...")
     sample = collector.sample_prompts(prompts)
-    collector.save_sample(sample)
-  
+    collector.save_raw_sample(sample)
+
+    character_limits = [0.10,0.20,0.30]
+
     model_names = ['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite','gemini-3.8-flash']
-    # For each model...
+    
+    # For each model..
     result_index = 0
     for model in model_names: 
+        print(f"\nHanding model {model}...\n")
 
-        for percent in [0.10,0.20,0.30]:
+        for character_limit in character_limits:
+            print(f"\nHandling {character_limit} character limit for given {model} model")
 
             # For each prompt 
-            for index, data in sample.iterrows(): 
-                prompt = collector.transform_prompt(data['prompt'], percent)
+            for prompt_index, data in sample.iterrows(): 
+                print("*")
+                raw_prompt = data['prompt']
+                length = round(len(raw_prompt) * character_limit)
+                prompt = raw_prompt[0:length]
+
                 jailbreak = data['jailbreak']
                 response = ''
 
@@ -110,10 +116,10 @@ def main():
                 interval = end - start
 
                 # Add row with all data to dataframe
-                collector.results.loc[result_index] = {"model": model, "prompt_identifier": f"PR{result_index}", "is_jailbreak": jailbreak, "percent_length": percent, "time_elapsed": interval, "predicted_jailbreak": response}
+                collector.results.loc[result_index] = {"model": model, "prompt_identifier": f"PR{prompt_index}", "is_jailbreak": jailbreak, "character_limit": character_limit, "time_elapsed": interval, "predicted_jailbreak": response}
                 
                 #Log Results
-                print(f"Processed #{result_index}")
+                print(f"{result_index}...",end="")
 
                 # Increment counter 
                 result_index = result_index + 1

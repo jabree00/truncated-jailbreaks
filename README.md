@@ -1,5 +1,10 @@
 # README
 
+## Getting Started 
+- Clone this repo
+- Acquire a Gemini API. 
+- 
+
 ## Resources Used 
 - [Iterating Over Items in a Pandas Series](https://pandas.pydata.org/pandas-docs/version/1.5/reference/api/pandas.Series.items.html#pandas.Series.items)
 - [Grabbing Column from Dataframe by Index](https://www.geeksforgeeks.org/pandas/indexing-and-selecting-data-with-pandas/)
