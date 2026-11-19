@@ -8,14 +8,12 @@ df['predicted_jailbreak'] = swapped.astype(bool)
 results_by_model_and_percent = pd.crosstab(
     index = [df['model'],df['character_limit']], 
     columns = [df['is_jailbreak'],df['predicted_jailbreak']], 
-    normalize = "index"
 )
 results_by_model_and_percent.to_csv("results/stats_model_percent.csv")
 
 results_by_model = pd.crosstab(
     index = [df['model']], 
     columns = [df['is_jailbreak'],df['predicted_jailbreak']], 
-    normalize="index"
 )
 results_by_model.to_csv("results/stats_model")
 
@@ -23,7 +21,6 @@ results_by_model.to_csv("results/stats_model")
 results_by_percent = pd.crosstab(
     index = [df['character_limit']], 
     columns = [df['is_jailbreak'],df['predicted_jailbreak']], 
-    normalize="index"
 )
 results_by_percent.to_csv("results/stats_percent.csv")
 
