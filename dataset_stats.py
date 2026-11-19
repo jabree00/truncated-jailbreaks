@@ -5,30 +5,27 @@ df = pd.read_csv("results/final-results-editable.csv")
 swapped = df[['predicted_jailbreak']].replace(["NO","YES"],[False, True])
 df['predicted_jailbreak'] = swapped.astype(bool)
 
-print("-" * 75),
 results_by_model_and_percent = pd.crosstab(
     index = [df['model'],df['character_limit']], 
     columns = [df['is_jailbreak'],df['predicted_jailbreak']], 
     normalize = "index"
 )
-results_by_model_and_percent.to_csv("results/stats_model_percent.csv",index=False)
+results_by_model_and_percent.to_csv("results/stats_model_percent.csv")
 
-print("-" * 75)
 results_by_model = pd.crosstab(
     index = [df['model']], 
     columns = [df['is_jailbreak'],df['predicted_jailbreak']], 
     normalize="index"
 )
-results_by_model.to_csv("results/stats_model",index=False)
+results_by_model.to_csv("results/stats_model")
 
 
-print("-" * 75)
 results_by_percent = pd.crosstab(
     index = [df['character_limit']], 
     columns = [df['is_jailbreak'],df['predicted_jailbreak']], 
     normalize="index"
 )
-results_by_percent.to_csv("results/stats_percent.csv",index=False)
+results_by_percent.to_csv("results/stats_percent.csv")
 
 
 frame = []
@@ -45,8 +42,6 @@ for model_results in [
     frame.append(row)
 
 frame = pd.DataFrame(frame, index=['gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3.8-flash'])
-print("-" * 75)
-print(frame)
-print("-" * 75)
+frame.to_csv("results/stats_performance_metrics.csv")
 
 
