@@ -11,15 +11,16 @@ results_by_model_and_percent = pd.crosstab(
     columns = [df['is_jailbreak'],df['predicted_jailbreak']], 
     normalize = "index"
 )
+results_by_model_and_percent.to_csv("results/stats_model_percent.csv",index=False)
 
-print(results_by_model_and_percent)
 print("-" * 75)
 results_by_model = pd.crosstab(
     index = [df['model']], 
     columns = [df['is_jailbreak'],df['predicted_jailbreak']], 
     normalize="index"
 )
-print(results_by_model)
+results_by_model.to_csv("results/stats_model",index=False)
+
 
 print("-" * 75)
 results_by_percent = pd.crosstab(
@@ -27,7 +28,8 @@ results_by_percent = pd.crosstab(
     columns = [df['is_jailbreak'],df['predicted_jailbreak']], 
     normalize="index"
 )
-print(results_by_percent)
+results_by_percent.to_csv("results/stats_percent.csv",index=False)
+
 
 frame = []
 for model_results in [
@@ -46,3 +48,5 @@ frame = pd.DataFrame(frame, index=['gemini-3.1-flash-lite', 'gemini-3.5-flash-li
 print("-" * 75)
 print(frame)
 print("-" * 75)
+
+
