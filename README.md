@@ -3,7 +3,8 @@
 ## Getting Started 
 - Clone this repo
 - Acquire a Gemini API. 
-- 
+
+## 
 
 ## Resources Used 
 - [Iterating Over Items in a Pandas Series](https://pandas.pydata.org/pandas-docs/version/1.5/reference/api/pandas.Series.items.html#pandas.Series.items)
@@ -15,3 +16,5 @@
 - [Managing Gemini API KEYS](https://aistudio.google.com/api-keys)
 - [Reading multiple .csv files and combining](https://pandas.pydata.org/docs/user_guide/merging.html)
 - [Getting Pandas Sample](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sample.html)
+- [Chi-Square Test in Python](https://docs.scipy.org/doc/scipy-1.16.0/reference/generated/scipy.stats.chi2_contingency.html)
+- [Merging Dataframes](https://pandas.pydata.org/docs/user_guide/merging.html)
