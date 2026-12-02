@@ -11,7 +11,7 @@
 - Install the requirements: pip install -r requirements 
 
 ## File Directory  
-dissertation 
+truncated-jailbreaks
 ├── aggregator.py            #merges multiple .csv files    
 |
 ├── data_collector.py        #runs the experiments for a given csv file 
