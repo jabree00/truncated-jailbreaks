@@ -27,10 +27,9 @@ installer
 -- jailbreak_prompts_2023_12_25.csv    
 -- regular_prompts_2023_12_25.csv   
 - results
--- collection-1796099944.0250685.csv    #original results
--- final-results-2026-11-30.csv         #editable copy of original results
-- samples                               #original samples
---- sample-1796090798.5689893.csv  
+-- collection-1796099944.0250685.csv   
+-- final-results-2026-11-30.csv         
+- samples                              
 --- sample-1796091345.5160658.csv
 --- sample-1796091861.787951.csv
 --- sample-1796092433.9573321.csv
