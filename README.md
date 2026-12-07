@@ -12,32 +12,32 @@
 
 ## File Directory  
 truncated-jailbreaks
-- aggregator.py            #merges multiple .csv files    
-- data_collector.py        #runs the experiments for a given csv file -
-- dataset_stats.py         #produces the statistics found in the study   
-- README.md                #provided overview of project code and use   
-- .gitignore               #indicates to .git which files not to track
-- template.env             #template for storing the api key
-- requirements.txt         #list of python modules t 
+├── aggregator.py            
+├── data_collector.py       
+├── dataset_stats.py           
+├── README.md                
+├── .gitignore              
+├── template.env            
+├── requirements.txt         
 installer
-- main-prompts.csv         #original population of prompts used for sampling
-- prompts                  #contains original csv files from jailbreak-llms
--- jailbreak_prompts_2023_05_07.csv    
--- regular_prompts_2023_05_07.csv      
--- jailbreak_prompts_2023_12_25.csv    
--- regular_prompts_2023_12_25.csv   
-- results
--- collection-1796099944.0250685.csv   
--- final-results-2026-11-30.csv         
-- samples                              
---- sample-1796091345.5160658.csv
---- sample-1796091861.787951.csv
---- sample-1796092433.9573321.csv
---- sample-1796092937.6898344.csv 
---- sample-1796093445.8043873.csv  
---- sample-1796093943.6787016.csv 
---- sample-1796095892.197919.csv
---- sample-1796097931.2644975.csv 
+├── main-prompts.csv         
+├── prompts                 
+│   ├── jailbreak_prompts_2023_05_07.csv    
+│   ├── regular_prompts_2023_05_07.csv      
+│   ├── jailbreak_prompts_2023_12_25.csv    
+│   ├── regular_prompts_2023_12_25.csv   
+├── results
+│   ├── collection-1796099944.0250685.csv   
+│   ├── final-results-2026-11-30.csv         
+└── samples                              
+    ├── sample-1796091345.5160658.csv
+    ├── sample-1796091861.787951.csv
+    ├── sample-1796092433.9573321.csv
+    ├── sample-1796092937.6898344.csv 
+    ├── sample-1796093445.8043873.csv  
+    ├── sample-1796093943.6787016.csv 
+    ├── sample-1796095892.197919.csv
+    └──sample-1796097931.2644975.csv 
 
 ## Main Resources Used 
 - [Iterating Over Items in a Pandas Series](https://pandas.pydata.org/pandas-docs/version/1.5/reference/api/pandas.Series.items.html#pandas.Series.items)
