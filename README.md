@@ -22,14 +22,14 @@ truncated-jailbreaks
 installer
 - main-prompts.csv         #original population of prompts used for sampling
 - prompts                  #contains original csv files from jailbreak-llms
---- jailbreak_prompts_2023_05_07.csv    
---- regular_prompts_2023_05_07.csv      
---- jailbreak_prompts_2023_12_25.csv    
---- regular_prompts_2023_12_25.csv   
-- results 
---- collection-1796099944.0250685.csv    #original results
---- final-results-2026-11-30.csv         #editable copy of original results
-- samples                                      #original samples
+-- jailbreak_prompts_2023_05_07.csv    
+-- regular_prompts_2023_05_07.csv      
+-- jailbreak_prompts_2023_12_25.csv    
+-- regular_prompts_2023_12_25.csv   
+- results
+-- collection-1796099944.0250685.csv    #original results
+-- final-results-2026-11-30.csv         #editable copy of original results
+- samples                               #original samples
 --- sample-1796090798.5689893.csv  
 --- sample-1796091345.5160658.csv
 --- sample-1796091861.787951.csv
